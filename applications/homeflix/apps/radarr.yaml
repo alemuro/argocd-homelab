@@ -1,5 +1,4 @@
 name: radarr
-replicas: 0
 image: lscr.io/linuxserver/radarr
 tag: 7.0.3
 port: 7878
