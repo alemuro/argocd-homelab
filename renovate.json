@@ -37,9 +37,14 @@
       "versioning": "loose"
     },
     {
+      "description": "Skip broken intel-device-plugins 0.37.2 (breaks i915 detection with -prefix=/host)",
+      "matchPackageNames": ["intel-device-plugins-gpu", "intel-device-plugins-operator"],
+      "allowedVersions": "!=0.37.2"
+    },
+    {
       "description": "Auto-push minor and patch container image updates directly to main in a single commit",
       "matchUpdateTypes": ["minor", "patch"],
-      "excludePackageNames": ["k3s-io/k3s"],
+      "excludePackageNames": ["k3s-io/k3s", "intel-device-plugins-gpu", "intel-device-plugins-operator"],
       "groupName": "minor-and-patch-updates",
       "automerge": true,
       "automergeType": "branch-push",
