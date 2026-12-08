@@ -1,0 +1,27 @@
+name: speedtest
+image: lscr.io/linuxserver/speedtest-tracker
+tag: 1.15.3
+port: 80
+domains:
+  - speedtest.immaleix.casa
+node_selector:
+  kubernetes.io/hostname: worker-1
+mount:
+  /mnt/local/configs/speedtest: /config
+env:
+  PUID: "1000"
+  PGID: "1000"
+  TZ: "Europe/Madrid"
+  APP_URL: "https://speedtest.immaleix.casa"
+  ASSET_URL: "https://speedtest.immaleix.casa"
+  TRUSTED_PROXIES: "*"
+  APP_TIMEZONE: "Europe/Madrid"
+  DISPLAY_TIMEZONE: "Europe/Madrid"
+  DB_CONNECTION: "sqlite"
+  PUBLIC_DASHBOARD: "true"
+  SPEEDTEST_SERVERS: "2254"
+  SPEEDTEST_SCHEDULE: "0 */2 * * *"
+secretEnv:
+  APP_KEY:
+    secretName: speedtest-secrets
+    key: APP_KEY
