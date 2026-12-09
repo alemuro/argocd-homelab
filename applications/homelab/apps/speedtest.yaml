@@ -19,7 +19,7 @@ env:
   DISPLAY_TIMEZONE: "Europe/Madrid"
   DB_CONNECTION: "sqlite"
   PUBLIC_DASHBOARD: "true"
-  SPEEDTEST_SERVERS: "1695"
+  SPEEDTEST_SERVERS: "20672"
   SPEEDTEST_SCHEDULE: "0 */2 * * *"
 secretEnv:
   APP_KEY:
