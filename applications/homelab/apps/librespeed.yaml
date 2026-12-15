@@ -1,0 +1,10 @@
+name: librespeed
+image: lscr.io/linuxserver/librespeed
+tag: latest
+port: 80
+domains:
+  - librespeed.immaleix.casa
+env:
+  PUID: "1000"
+  PGID: "1000"
+  TZ: "Europe/Madrid"
