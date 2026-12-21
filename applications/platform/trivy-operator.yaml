@@ -28,7 +28,7 @@ spec:
             concurrentNodeCollectorLimit: 1
             vulnerabilityScannerEnabled: true
             vulnerabilityScannerScanOnlyCurrentRevisions: true
-            configAuditScannerEnabled: false
+            configAuditScannerEnabled: true
             rbacAssessmentScannerEnabled: false
             infraAssessmentScannerEnabled: false
             exposedSecretScannerEnabled: false
