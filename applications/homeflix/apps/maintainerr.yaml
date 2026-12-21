@@ -1,4 +1,5 @@
 name: maintainerr
+allow_egress_internet: true
 image: ghcr.io/maintainerr/maintainerr
 tag: 3.33.0
 port: 6246

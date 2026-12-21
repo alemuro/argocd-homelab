@@ -1,4 +1,5 @@
 name: radarr
+allow_egress_internet: true
 image: lscr.io/linuxserver/radarr
 tag: 7.0.3
 port: 7878

@@ -1,4 +1,5 @@
 name: radarr-exporter
+restrict_egress: true
 image: ghcr.io/onedr0p/exportarr
 tag: v2.3.0
 port: 9707

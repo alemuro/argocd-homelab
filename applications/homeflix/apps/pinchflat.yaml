@@ -1,4 +1,5 @@
 name: pinchflat
+allow_egress_internet: true
 image: ghcr.io/kieraneglin/pinchflat
 tag: v2025.6.6
 port: 8945

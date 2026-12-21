@@ -1,4 +1,5 @@
 name: claqueta
+allow_egress_internet: true
 image: ghcr.io/gerardag/claqueta
 tag: 0.10.1
 port: 3000

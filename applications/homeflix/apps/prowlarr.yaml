@@ -1,4 +1,5 @@
 name: prowlarr
+allow_egress_internet: true
 image: lscr.io/linuxserver/prowlarr
 tag: 3.1.0
 port: 9696

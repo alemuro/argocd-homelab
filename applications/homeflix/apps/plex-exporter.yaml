@@ -1,4 +1,5 @@
 name: plex-exporter
+restrict_egress: true
 image: ghcr.io/axsuul/plex-media-server-exporter
 tag: latest
 port: 9594

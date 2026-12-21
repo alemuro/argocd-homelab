@@ -1,4 +1,5 @@
 name: jackett
+allow_egress_internet: true
 image: lscr.io/linuxserver/jackett
 tag: 0.21.696
 port: 9117

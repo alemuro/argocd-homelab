@@ -1,4 +1,5 @@
 name: kometa
+allow_egress_internet: true
 image: lscr.io/linuxserver/kometa
 tag: 2.5.5
 node_selector:
