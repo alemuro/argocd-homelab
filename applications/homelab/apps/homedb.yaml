@@ -26,7 +26,6 @@ allow_from:
   - umami
   - n8n
   - georeptes-api
-  - phpmyadmin
   - nextcloud
 allow_from_cidrs:
   - 0.0.0.0/0

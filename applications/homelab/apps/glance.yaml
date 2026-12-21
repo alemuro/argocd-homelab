@@ -192,9 +192,6 @@ configmaps:
                   - title: Umami
                     url: https://umami.immaleix.casa
                     icon: di:umami
-                  - title: phpMyAdmin
-                    url: https://phpmyadmin.immaleix.casa
-                    icon: di:phpmyadmin
 
               - type: monitor
                 title: DevOps & Infra
