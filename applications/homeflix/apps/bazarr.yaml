@@ -1,7 +1,7 @@
 name: bazarr
 allow_egress_internet: true
 image: lscr.io/linuxserver/bazarr
-tag: 1.6.2
+tag: 1.6.3
 port: 6767
 node_selector:
   kubernetes.io/hostname: worker-0

@@ -1,7 +1,7 @@
 name: tautulli
 restrict_egress: true
 image: lscr.io/linuxserver/tautulli
-tag: 2.19.1
+tag: 2.19.2
 port: 8181
 node_selector:
   kubernetes.io/hostname: worker-0

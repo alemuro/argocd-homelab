@@ -1,7 +1,7 @@
 name: m3ue
 allow_egress_internet: true
 image: sparkison/m3u-editor
-tag: 0.14.8
+tag: 0.14.11
 port: 36400
 node_selector:
   kubernetes.io/hostname: worker-0
