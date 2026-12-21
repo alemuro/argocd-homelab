@@ -1,0 +1,132 @@
+name: Trivy Security Scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      severity:
+        description: "Severities to scan (comma-separated)"
+        required: false
+        default: "CRITICAL,HIGH"
+        type: string
+      app:
+        description: "Optional app name to scan (leave empty for all active apps)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Trivy
+        uses: aquasecurity/setup-trivy@v0.2.2
+
+      - name: Scan active app images
+        env:
+          SEVERITY: ${{ inputs.severity }}
+          APP_FILTER: ${{ inputs.app }}
+        run: |
+          python3 - <<'EOF'
+          import glob, os, subprocess, sys, yaml
+
+          severity = os.environ.get("SEVERITY") or "CRITICAL,HIGH"
+          app_filter = (os.environ.get("APP_FILTER") or "").strip()
+
+          files = sorted(glob.glob("applications/*/apps/*.yaml"))
+          images = []
+          for path in files:
+              with open(path) as f:
+                  data = yaml.safe_load(f) or {}
+              name = data.get("name") or os.path.splitext(os.path.basename(path))[0]
+              if app_filter and name != app_filter:
+                  continue
+              img = data.get("image")
+              tag = str(data.get("tag", "latest"))
+              if img:
+                  images.append((name, f"{img}:{tag}"))
+
+          if not images:
+              print(f"No matching apps found (filter={app_filter!r})")
+              sys.exit(0)
+
+          report_lines = []
+          summary_rows = []
+          has_critical = False
+
+          for name, ref in images:
+              print(f"::group::Scanning {name} ({ref})")
+              proc = subprocess.run(
+                  [
+                      "trivy", "image",
+                      "--quiet",
+                      "--ignore-unfixed",
+                      "--severity", severity,
+                      "--format", "json",
+                      ref,
+                  ],
+                  capture_output=True,
+                  text=True,
+              )
+              if proc.returncode != 0:
+                  print(f"Warning: failed to scan {ref}: {proc.stderr.strip()}")
+                  summary_rows.append(f"| `{name}` | `{ref}` | scan error | - |")
+                  print("::endgroup::")
+                  continue
+
+              import json
+              data = json.loads(proc.stdout or "{}")
+              vulns = []
+              for res in data.get("Results") or []:
+                  for v in res.get("Vulnerabilities") or []:
+                      vulns.append(v)
+
+              crit = sum(1 for v in vulns if v.get("Severity") == "CRITICAL")
+              high = sum(1 for v in vulns if v.get("Severity") == "HIGH")
+              if crit > 0:
+                  has_critical = True
+
+              top_cves = ", ".join(sorted({v["VulnerabilityID"] for v in vulns})[:5]) or "-"
+              status = f"{crit} CRIT / {high} HIGH" if vulns else "clean"
+              summary_rows.append(f"| `{name}` | `{ref}` | {status} | {top_cves} |")
+
+              if vulns:
+                  report_lines.append(f"=== {name} ({ref}): {status} ===")
+                  for v in vulns:
+                      report_lines.append(
+                          f"  [{v.get('Severity')}] {v.get('VulnerabilityID')} "
+                          f"{v.get('PkgName')} {v.get('InstalledVersion')} -> {v.get('FixedVersion')}"
+                      )
+                  report_lines.append("")
+              print(f"Result: {status}")
+              print("::endgroup::")
+
+          with open("trivy-report.txt", "w") as f:
+              f.write("\n".join(report_lines) or "No actionable vulnerabilities found.\n")
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a") as f:
+                  f.write("## Trivy Security Scan Summary\n\n")
+                  f.write(f"Severity: `{severity}` (`--ignore-unfixed`)\n\n")
+                  f.write("| App | Image | Result | Top CVEs |\n")
+                  f.write("| --- | --- | --- | --- |\n")
+                  f.write("\n".join(summary_rows) + "\n")
+
+          if has_critical:
+              print("::error::Found CRITICAL actionable vulnerabilities. Check the Job Summary and trivy-report.txt artifact.")
+              sys.exit(1)
+          EOF
+
+      - name: Upload full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report
+          path: trivy-report.txt
+          retention-days: 30
