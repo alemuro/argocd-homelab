@@ -31,9 +31,10 @@ resources: {}
 #       failureThreshold: 30
 probes: {}
 allow_from: []
-# Egress NetworkPolicy (opt-in; only applied when any allow_egress_* option below is enabled)
+# Egress NetworkPolicy (opt-in via restrict_egress, allow_egress_internet, allow_egress_to or allow_egress_cidrs)
+restrict_egress: false
 allow_egress_to: []
-allow_egress_namespace: false
+allow_egress_namespace: true
 allow_egress_internet: false
 # allow_egress_cidrs accepts plain CIDR strings ("192.168.0.0/16") or objects:
 #   - cidr: 192.168.0.0/16

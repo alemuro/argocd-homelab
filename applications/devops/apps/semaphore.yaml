@@ -6,7 +6,6 @@ domains:
   - semaphore.immaleix.casa
 node_selector:
   kubernetes.io/hostname: worker-1
-allow_egress_namespace: true
 allow_egress_internet: true
 allow_egress_cidrs:
   - cidr: 192.168.0.0/16

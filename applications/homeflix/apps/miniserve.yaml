@@ -5,7 +5,7 @@ port: 8080
 priorityClassName: homeflix-low
 node_selector:
   kubernetes.io/hostname: worker-1
-allow_egress_namespace: true
+restrict_egress: true
 domains:
   - miniserve.immaleix.casa
   - miniserve.aleix.cloud

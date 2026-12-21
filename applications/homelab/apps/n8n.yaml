@@ -7,7 +7,6 @@ domains:
   - n8n.immaleix.casa
 node_selector:
   kubernetes.io/hostname: worker-1
-allow_egress_namespace: true
 allow_egress_internet: true
 mount:
   /mnt/local/configs/n8n/data: /home/node/.n8n

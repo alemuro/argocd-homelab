@@ -1,5 +1,5 @@
 {{- $hasIngress := or .Values.allow_from .Values.allow_from_cidrs .Values.allow_from_namespaces }}
-{{- $hasEgress := or .Values.allow_egress_to .Values.allow_egress_namespace .Values.allow_egress_internet .Values.allow_egress_cidrs }}
+{{- $hasEgress := or .Values.restrict_egress .Values.allow_egress_to .Values.allow_egress_internet .Values.allow_egress_cidrs }}
 {{- if or $hasIngress $hasEgress }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -58,7 +58,7 @@ spec:
         - port: 443
           protocol: TCP
     {{- end }}
-    {{- if .Values.allow_egress_namespace }}
+    {{- if or (not (hasKey .Values "allow_egress_namespace")) .Values.allow_egress_namespace }}
     - to:
         - podSelector: {}
     {{- end }}

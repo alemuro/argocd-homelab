@@ -8,7 +8,6 @@ domains:
   - gramps.aleix.cloud
 node_selector:
   kubernetes.io/hostname: worker-1
-allow_egress_namespace: true
 allow_egress_internet: true
 mount:
   /mnt/local/configs/gramps/users: /app/users

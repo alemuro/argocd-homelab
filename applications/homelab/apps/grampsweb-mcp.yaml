@@ -4,7 +4,7 @@ tag: 2.11.4
 port: 8080
 allow_from:
   - n8n
-allow_egress_namespace: true
+restrict_egress: true
 resources:
   requests:
     cpu: 50m
