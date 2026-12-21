@@ -3,6 +3,8 @@ image: ghcr.io/alemuro/homeflix-farewell
 tag: v0.4.0
 port: 3000
 preferred_node: worker-0
+allow_egress_namespace: true
+allow_egress_internet: true
 imagePullSecrets:
   - name: github-credentials
 domains:
