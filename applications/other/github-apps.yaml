@@ -12,9 +12,6 @@ spec:
             folder: k8s/
           - repo: gloriarelats.cat
             folder: k8s/
-          - repo: calendari-dinars
-            owner: kenga11
-            folder: k8s/
           - repo: spotigame-playroom
             folder: k8s/
   template:
