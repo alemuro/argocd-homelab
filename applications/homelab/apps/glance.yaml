@@ -173,10 +173,6 @@ configmaps:
                 title: Serveis Homelab
                 cache: 1m
                 sites:
-                  - title: Nextcloud
-                    url: https://nextcloud.immaleix.casa
-                    check-url: https://nextcloud.immaleix.casa/status.php
-                    icon: di:nextcloud
                   - title: Vaultwarden
                     url: https://vaultwarden.immaleix.casa
                     icon: di:vaultwarden
