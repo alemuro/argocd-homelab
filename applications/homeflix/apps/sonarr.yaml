@@ -47,4 +47,3 @@ allow_from:
   - sonarr-exporter
   - sizeondisk-exporter
   - discovarr
-  - oracularr
