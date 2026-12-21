@@ -1,13 +1,23 @@
 name: umami
 image: ghcr.io/umami-software/umami
-tag: "mysql-v2.8.0"
+tag: "mysql-v2.19.0"
 port: 3000
 domains:
   - umami.immaleix.casa
 preferred_node: worker-1
+allow_egress_to:
+  - homedb
+securityContext:
+  allowPrivilegeEscalation: false
+  runAsNonRoot: true
+  runAsUser: 1001
+  runAsGroup: 1001
+  capabilities:
+    drop:
+      - ALL
 env:
-  USER_UID: "1000"
-  USER_GID: "1000"
+  USER_UID: "1001"
+  USER_GID: "1001"
   TZ: Europe/Madrid
 secretEnv:
   DATABASE_URL:

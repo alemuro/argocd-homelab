@@ -28,6 +28,11 @@ spec:
         app: {{ .Values.name }}
         k8s-app: {{ .Values.name }}
     spec:
+      automountServiceAccountToken: {{ if hasKey .Values "automountServiceAccountToken" }}{{ .Values.automountServiceAccountToken }}{{ else }}false{{ end }}
+      {{- if .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- end }}
       {{- if .Values.priorityClassName }}
       priorityClassName: {{ .Values.priorityClassName }}
       {{- end }}
@@ -72,13 +77,13 @@ spec:
           image: "{{ .Values.image }}:{{ .Values.tag }}"
           {{- if or .Values.capabilities .Values.securityContext }}
           securityContext:
+            {{- $sc := deepCopy (.Values.securityContext | default dict) }}
             {{- if .Values.capabilities }}
-            capabilities:
-              add:
-                {{- toYaml .Values.capabilities | nindent 16 }}
-            {{- else if .Values.securityContext }}
-            {{- toYaml .Values.securityContext | nindent 12 }}
+            {{- $caps := deepCopy (get $sc "capabilities" | default dict) }}
+            {{- $_ := set $caps "add" .Values.capabilities }}
+            {{- $_ := set $sc "capabilities" $caps }}
             {{- end }}
+            {{- toYaml $sc | nindent 12 }}
           {{- end }}
           {{- if or .Values.port .Values.pod_additional_ports }}
           ports:

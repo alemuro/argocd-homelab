@@ -31,6 +31,11 @@ resources: {}
 #       failureThreshold: 30
 probes: {}
 allow_from: []
+# Egress NetworkPolicy (opt-in; only applied when allow_egress_to, allow_egress_internet or allow_egress_cidrs is set)
+allow_egress_to: []
+allow_egress_internet: false
+allow_egress_cidrs: []
+allow_egress_dns: true
 env:
   PUID: "1000"
   PGID: "1000"
@@ -44,6 +49,10 @@ nodeSelector: {}
 node_selector: {}
 preferred_node: ""
 imagePullSecrets: []
+automountServiceAccountToken: false
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
 capabilities: []
 securityContext: {}
 

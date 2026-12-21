@@ -1,4 +1,6 @@
-{{- if or .Values.allow_from .Values.allow_from_cidrs .Values.allow_from_namespaces }}
+{{- $hasIngress := or .Values.allow_from .Values.allow_from_cidrs .Values.allow_from_namespaces }}
+{{- $hasEgress := or .Values.allow_egress_to .Values.allow_egress_internet .Values.allow_egress_cidrs }}
+{{- if or $hasIngress $hasEgress }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -8,7 +10,13 @@ spec:
     matchLabels:
       app: {{ .Values.name }}
   policyTypes:
+    {{- if $hasIngress }}
     - Ingress
+    {{- end }}
+    {{- if $hasEgress }}
+    - Egress
+    {{- end }}
+  {{- if $hasIngress }}
   ingress:
     - from:
       {{- range .Values.allow_from }}
@@ -25,4 +33,42 @@ spec:
           matchLabels:
             kubernetes.io/metadata.name: {{ . }}
       {{- end }}
+  {{- end }}
+  {{- if $hasEgress }}
+  egress:
+    {{- if or (not (hasKey .Values "allow_egress_dns")) .Values.allow_egress_dns }}
+    - ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    {{- end }}
+    {{- if .Values.allow_egress_internet }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 169.254.0.0/16
+      ports:
+        - port: 80
+          protocol: TCP
+        - port: 443
+          protocol: TCP
+    {{- end }}
+    {{- if or .Values.allow_egress_to .Values.allow_egress_cidrs }}
+    - to:
+      {{- range .Values.allow_egress_to }}
+      - podSelector:
+          matchLabels:
+            k8s-app: {{ . }}
+      {{- end }}
+      {{- range .Values.allow_egress_cidrs }}
+      - ipBlock:
+          cidr: {{ . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
 {{- end }}
