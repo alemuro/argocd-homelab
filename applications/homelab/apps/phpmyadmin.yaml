@@ -5,8 +5,7 @@ port: 80
 domains:
   - phpmyadmin.immaleix.casa
 preferred_node: summer
-allow_egress_to:
-  - homedb
+allow_egress_namespace: true
 env:
   PMA_HOST: homedb
   PMA_PORT: "3306"

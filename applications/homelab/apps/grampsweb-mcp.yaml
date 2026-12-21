@@ -4,8 +4,7 @@ tag: 2.11.4
 port: 8080
 allow_from:
   - n8n
-allow_egress_to:
-  - grampsweb
+allow_egress_namespace: true
 resources:
   requests:
     cpu: 50m
