@@ -39,7 +39,7 @@
     {
       "description": "Skip broken intel-device-plugins 0.37.2 (breaks i915 detection with -prefix=/host)",
       "matchPackageNames": ["intel-device-plugins-gpu", "intel-device-plugins-operator"],
-      "allowedVersions": "!=0.37.2"
+      "allowedVersions": "<0.37.2 || >0.37.2"
     },
     {
       "description": "Auto-push minor and patch container image updates directly to main in a single commit",
