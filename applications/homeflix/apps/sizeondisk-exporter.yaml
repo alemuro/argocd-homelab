@@ -1,7 +1,7 @@
 name: sizeondisk-exporter
 restrict_egress: true
 image: ghcr.io/alemuro/arr-sizeondisk-exporter
-tag: v0.0.6
+tag: v0.0.12
 port: 9101
 preferred_node: worker-0
 env:
