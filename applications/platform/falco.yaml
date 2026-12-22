@@ -19,6 +19,11 @@ spec:
           controller:
             kind: daemonset
 
+          # summer (Raspberry Pi 5, arm64) ships an rpi kernel without BTF /
+          # BPF_TRACE_RAW_TP support required by modern_ebpf.
+          nodeSelector:
+            kubernetes.io/arch: amd64
+
           resources:
             requests:
               cpu: 50m
