@@ -112,6 +112,28 @@ spec:
             syslog_output:
               enabled: false
 
+          customRules:
+            rules-homelab.yaml: |-
+              - rule: Redirect STDOUT/STDIN to Network Connection in Container
+                append: true
+                condition: >
+                  and not (
+                    k8s.ns.name = devops
+                    and k8s.pod.name = forgejo-0
+                    and proc.name in (sshd, sshd-session)
+                    and fd.lport = 22
+                  )
+
+              - rule: Drop and execute new binary in container
+                append: true
+                condition: >
+                  and not (
+                    k8s.ns.name = devops
+                    and k8s.pod.name = forgejo-0
+                    and proc.exepath = /usr/local/bin/gitea
+                    and proc.pname = sshd-session
+                  )
+
   destination:
     name: homelab
     namespace: falco
