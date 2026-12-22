@@ -14,7 +14,7 @@ spec:
       helm:
         releaseName: trivy-operator
         values: |
-          targetNamespaces: "homelab,homeflix,devops"
+          targetNamespaces: "homelab,homeflix,devops,ingress"
 
           nodeSelector:
             kubernetes.io/hostname: summer
@@ -32,7 +32,7 @@ spec:
             rbacAssessmentScannerEnabled: false
             infraAssessmentScannerEnabled: false
             exposedSecretScannerEnabled: false
-            clusterComplianceEnabled: false
+            clusterComplianceEnabled: true
             scanJobTimeout: 10m
 
           trivy:
