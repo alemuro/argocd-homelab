@@ -1,0 +1,98 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: falco-summer
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: platform
+  sources:
+    - chart: falco
+      repoURL: https://falcosecurity.github.io/charts
+      targetRevision: 9.2.2
+      helm:
+        releaseName: falco-summer
+        values: |
+          tty: true
+
+          controller:
+            kind: daemonset
+
+          # summer (Raspberry Pi 5, arm64) lacks BTF for modern_ebpf, so use kmod.
+          nodeSelector:
+            kubernetes.io/hostname: summer
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+
+          driver:
+            enabled: true
+            kind: kmod
+            kmod:
+              bufSizePreset: 2
+              dropFailedExit: true
+            loader:
+              enabled: true
+
+          falcosidekick:
+            enabled: false
+
+          falcoctl:
+            artifact:
+              install:
+                enabled: true
+              follow:
+                enabled: false
+
+          falco:
+            json_output: true
+            json_include_output_property: true
+            priority: notice
+            log_level: info
+            stdout_output:
+              enabled: true
+            syslog_output:
+              enabled: false
+            http_output:
+              enabled: true
+              url: http://falco-falcosidekick:2801
+
+          customRules:
+            rules-homelab.yaml: |-
+              - rule: Redirect STDOUT/STDIN to Network Connection in Container
+                append: true
+                condition: >
+                  and not (
+                    k8s.ns.name = devops
+                    and k8s.pod.name = forgejo-0
+                    and proc.name in (sshd, sshd-session)
+                    and fd.lport = 22
+                  )
+
+              - rule: Drop and execute new binary in container
+                append: true
+                condition: >
+                  and not (
+                    k8s.ns.name = devops
+                    and k8s.pod.name = forgejo-0
+                    and proc.exepath = /usr/local/bin/gitea
+                    and proc.pname = sshd-session
+                  )
+
+  destination:
+    name: homelab
+    namespace: falco
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - ServerSideApply=true
