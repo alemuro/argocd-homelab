@@ -1,4 +1,5 @@
 name: dns-exporter
+restrict_egress: true
 image: ghcr.io/henrywhitaker3/adguard-exporter
 tag: v1.2.3
 preferred_node: worker-1

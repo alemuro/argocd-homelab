@@ -1,4 +1,5 @@
 name: homedb
+restrict_egress: true
 image: mariadb
 tag: 13.1.2
 port: 3306

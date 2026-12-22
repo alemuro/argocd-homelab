@@ -1,4 +1,10 @@
 name: cloudweatherproxy
+allow_egress_internet: true
+allow_egress_cidrs:
+  - cidr: 192.168.0.0/16
+    ports:
+      - port: 443
+        protocol: TCP
 image: caddy
 tag: 2.11.9
 port: 8080

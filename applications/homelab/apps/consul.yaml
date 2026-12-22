@@ -1,4 +1,5 @@
 name: consul
+restrict_egress: true
 type: StatefulSet
 image: hashicorp/consul
 tag: 2.1.1

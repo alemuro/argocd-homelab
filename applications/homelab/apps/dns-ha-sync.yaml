@@ -1,4 +1,9 @@
 name: dns-ha-sync
+allow_egress_cidrs:
+  - cidr: 192.168.0.0/16
+    ports:
+      - port: 3010
+        protocol: TCP
 image: lscr.io/linuxserver/adguardhome-sync
 tag: 0.10.3
 node_selector:
