@@ -1,7 +1,7 @@
 name: prowlarr
 allow_egress_internet: true
 image: lscr.io/linuxserver/prowlarr
-tag: 3.1.0
+tag: 3.2.1
 port: 9696
 node_selector:
   kubernetes.io/hostname: worker-0
