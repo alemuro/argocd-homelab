@@ -1,0 +1,71 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: falco
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: platform
+  sources:
+    - chart: falco
+      repoURL: https://falcosecurity.github.io/charts
+      targetRevision: 9.2.2
+      helm:
+        releaseName: falco
+        values: |
+          tty: true
+
+          controller:
+            kind: daemonset
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+
+          driver:
+            enabled: true
+            kind: modern_ebpf
+            modernEbpf:
+              leastPrivileged: true
+              bufSizePreset: 2
+              dropFailedExit: true
+              sysfsMount: true
+            loader:
+              enabled: false
+
+          falcosidekick:
+            enabled: false
+
+          falcoctl:
+            artifact:
+              install:
+                enabled: true
+              follow:
+                enabled: false
+
+          falco:
+            json_output: true
+            json_include_output_property: true
+            priority: warning
+            log_level: info
+            stdout_output:
+              enabled: true
+            syslog_output:
+              enabled: false
+
+  destination:
+    name: homelab
+    namespace: falco
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - ServerSideApply=true
