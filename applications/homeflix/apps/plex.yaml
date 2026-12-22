@@ -58,7 +58,6 @@ allow_from:
   - seerr
   - maintainerr
   - kometa
-  - plex-exporter
   - plex-auto-languages
   - tunarr
   - discovarr
