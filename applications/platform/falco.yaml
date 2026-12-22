@@ -115,7 +115,8 @@ spec:
           customRules:
             rules-homelab.yaml: |-
               - rule: Redirect STDOUT/STDIN to Network Connection in Container
-                append: true
+                override:
+                  condition: append
                 condition: >
                   and not (
                     k8s.ns.name = devops
@@ -125,13 +126,23 @@ spec:
                   )
 
               - rule: Drop and execute new binary in container
-                append: true
+                override:
+                  condition: append
                 condition: >
                   and not (
                     k8s.ns.name = devops
                     and k8s.pod.name = forgejo-0
                     and proc.exepath = /usr/local/bin/gitea
                     and proc.pname = sshd-session
+                  )
+
+              - rule: Contact K8S API Server From Container
+                override:
+                  condition: append
+                condition: >
+                  and not (
+                    k8s.ns.name = argocd
+                    and proc.exepath = /usr/local/bin/argocd
                   )
 
   destination:
