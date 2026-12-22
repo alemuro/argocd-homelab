@@ -1,6 +1,6 @@
 name: glance
 image: glanceapp/glance
-tag: latest
+tag: v0.8.8
 port: 8080
 domains:
   - glance.immaleix.casa

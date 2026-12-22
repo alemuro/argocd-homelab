@@ -1,7 +1,7 @@
 name: qbittorrent-exporter
 restrict_egress: true
 image: ghcr.io/esanchezm/prometheus-qbittorrent-exporter
-tag: latest
+tag: v1.8.0
 port: 8000
 preferred_node: worker-0
 env:
