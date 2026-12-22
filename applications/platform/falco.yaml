@@ -44,7 +44,56 @@ spec:
               enabled: false
 
           falcosidekick:
-            enabled: false
+            enabled: true
+            replicaCount: 1
+            resources:
+              requests:
+                cpu: 20m
+                memory: 32Mi
+              limits:
+                cpu: 150m
+                memory: 96Mi
+            webui:
+              enabled: true
+              replicaCount: 1
+              ttl: "7d"
+              resources:
+                requests:
+                  cpu: 20m
+                  memory: 48Mi
+                limits:
+                  cpu: 150m
+                  memory: 128Mi
+              ingress:
+                enabled: true
+                ingressClassName: "traefik"
+                annotations:
+                  cert-manager.io/cluster-issuer: letsencrypt
+                  traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                  traefik.ingress.kubernetes.io/router.tls: "true"
+                  traefik.ingress.kubernetes.io/router.tls.certresolver: default
+                hosts:
+                  - host: falco.immaleix.casa
+                    paths:
+                      - path: /
+                tls:
+                  - secretName: falco-ui-tls
+                    hosts:
+                      - falco.immaleix.casa
+              redis:
+                enabled: true
+                storageEnabled: true
+                storageSize: "1Gi"
+                customConfig:
+                  - maxmemory 128mb
+                  - maxmemory-policy allkeys-lru
+                resources:
+                  requests:
+                    cpu: 20m
+                    memory: 64Mi
+                  limits:
+                    cpu: 200m
+                    memory: 256Mi
 
           falcoctl:
             artifact:
