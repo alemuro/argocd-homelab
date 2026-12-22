@@ -1,5 +1,10 @@
 name: sizeondisk-exporter
 restrict_egress: true
+securityContext:
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
 image: ghcr.io/alemuro/arr-sizeondisk-exporter
 tag: v0.0.12
 port: 9101

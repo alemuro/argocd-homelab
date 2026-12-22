@@ -4,6 +4,10 @@ allow_egress_cidrs:
     ports:
       - port: 443
         protocol: TCP
+securityContext:
+  capabilities:
+    drop:
+      - ALL
 image: caddy
 tag: 2.11.9
 port: 8080

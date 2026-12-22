@@ -57,6 +57,7 @@ node_selector: {}
 preferred_node: ""
 imagePullSecrets: []
 automountServiceAccountToken: false
+enableServiceLinks: false
 podSecurityContext:
   seccompProfile:
     type: RuntimeDefault

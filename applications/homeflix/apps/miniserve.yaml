@@ -6,6 +6,11 @@ priorityClassName: homeflix-low
 node_selector:
   kubernetes.io/hostname: worker-1
 restrict_egress: true
+securityContext:
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
 domains:
   - miniserve.immaleix.casa
   - miniserve.aleix.cloud
