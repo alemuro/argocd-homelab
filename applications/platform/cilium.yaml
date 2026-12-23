@@ -34,7 +34,8 @@ spec:
               enabled: true
             tls:
               auto:
-                enabled: false
+                enabled: true
+                method: cronJob
   destination:
     name: homelab
     namespace: kube-system
