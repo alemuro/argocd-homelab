@@ -44,7 +44,7 @@
     {
       "description": "Auto-push minor and patch container image updates directly to main in a single commit",
       "matchUpdateTypes": ["minor", "patch"],
-      "excludePackageNames": ["k3s-io/k3s", "intel-device-plugins-gpu", "intel-device-plugins-operator"],
+      "excludePackageNames": ["k3s-io/k3s", "intel-device-plugins-gpu", "intel-device-plugins-operator", "cilium"],
       "groupName": "minor-and-patch-updates",
       "automerge": true,
       "automergeType": "branch-push",
@@ -54,6 +54,14 @@
       "description": "K3s cluster upgrade via manual PR (1 minor/patch step at a time)",
       "matchPackageNames": ["k3s-io/k3s"],
       "groupName": "k3s-cluster-upgrade",
+      "separateMinorPatch": true,
+      "separateMultipleMinor": true,
+      "automerge": false
+    },
+    {
+      "description": "Cilium CNI upgrade via manual PR (1 minor/patch step at a time)",
+      "matchPackageNames": ["cilium"],
+      "groupName": "cilium-upgrade",
       "separateMinorPatch": true,
       "separateMultipleMinor": true,
       "automerge": false
