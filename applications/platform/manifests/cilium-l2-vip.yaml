@@ -3,7 +3,7 @@ kind: CiliumLoadBalancerIPPool
 metadata:
   name: homelab-vip-pool
 spec:
-  cidrs:
+  blocks:
     - cidr: "192.168.1.200/32"
   serviceSelector:
     matchLabels:
