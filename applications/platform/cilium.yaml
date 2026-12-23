@@ -8,7 +8,7 @@ spec:
   sources:
     - chart: cilium
       repoURL: https://helm.cilium.io/
-      targetRevision: 1.16.19
+      targetRevision: 1.17.18
       helm:
         releaseName: cilium
         values: |
