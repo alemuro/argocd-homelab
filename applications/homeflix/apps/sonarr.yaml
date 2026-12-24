@@ -1,5 +1,10 @@
 name: sonarr
 allow_egress_internet: true
+allow_egress_cidrs:
+  - cidr: 192.168.1.11/32
+    ports:
+      - port: 443
+        protocol: TCP
 image: lscr.io/linuxserver/sonarr
 tag: 4.0.20
 port: 8989
