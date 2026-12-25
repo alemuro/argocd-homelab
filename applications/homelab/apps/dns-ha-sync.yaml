@@ -5,7 +5,7 @@ allow_egress_cidrs:
       - port: 3010
         protocol: TCP
 image: lscr.io/linuxserver/adguardhome-sync
-tag: 0.10.3
+tag: 0.10.4
 node_selector:
   kubernetes.io/hostname: worker-1
 mount:

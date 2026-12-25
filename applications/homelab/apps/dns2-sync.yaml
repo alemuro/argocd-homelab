@@ -1,7 +1,7 @@
 name: dns2-sync
 restrict_egress: true
 image: lscr.io/linuxserver/adguardhome-sync
-tag: 0.10.3
+tag: 0.10.4
 node_selector:
   kubernetes.io/hostname: worker-1
 mount:
