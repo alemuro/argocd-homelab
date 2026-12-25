@@ -468,7 +468,6 @@ When modifying AppProjects:
 ### Git workflow
 
 - **Always run `git pull`** before making changes (sync with remote)
-- **Never push to git without asking** the user first for confirmation
 - Commit messages should be concise and describe the change
 - Prefer `ApplicationSet` generators for scaling similar deployments
 - When adding features to `homelab-application`, modify the chart templates — not individual app configs

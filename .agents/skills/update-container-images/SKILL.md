@@ -57,6 +57,6 @@ Re-run the update checker script to confirm that targeted applications are now r
 python3 check-updates.py
 ```
 
-### 7. Git Confirmation
+### 7. Git Commit & Push
 - Summarize all modified application files and their new tags for the user.
-- **Rule**: Never commit or push to Git without explicit user confirmation.
+- Commit and push the changes to Git.
