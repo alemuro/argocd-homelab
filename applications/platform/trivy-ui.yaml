@@ -9,7 +9,7 @@ spec:
   project: platform
   sources:
     - repoURL: https://github.com/locustbaby/trivy-ui.git
-      targetRevision: v0.0.5
+      targetRevision: v0.0.6
       path: charts/trivy-ui
       helm:
         releaseName: trivy-ui

@@ -6,7 +6,7 @@ securityContext:
     drop:
       - ALL
 image: ghcr.io/alemuro/arr-sizeondisk-exporter
-tag: v0.0.12
+tag: v0.0.13
 port: 9101
 preferred_node: worker-0
 env:
