@@ -1,7 +1,7 @@
 name: kometa
 allow_egress_internet: true
 image: lscr.io/linuxserver/kometa
-tag: 2.5.5
+tag: 3.0.0
 node_selector:
   kubernetes.io/hostname: worker-0
 mount:
